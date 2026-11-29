@@ -33,7 +33,12 @@ public final class DesktopWidget extends AbstractWidget {
     private static final int ICON_SIZE = 48;
     private static final int ICON_TEXT_GAP = 6;
 
-    /** A single app entry on the launcher grid. */
+    /**
+     * A single app entry on the launcher grid.
+     *
+     * @param label  The display label of the app.
+     * @param colour The tile colour of the app icon.
+     */
     private record AppEntry(String label, int colour) {
     }
 
@@ -119,9 +124,9 @@ public final class DesktopWidget extends AbstractWidget {
         var steps = Math.max(1, y2 - y1);
         for (var y = y1; y < y2; y++) {
             var t = (y - y1) / (float) steps;
-            var r = (int) (lerp((top >> 16) & 0xFF, (bottom >> 16) & 0xFF, t));
-            var g = (int) (lerp((top >> 8) & 0xFF, (bottom >> 8) & 0xFF, t));
-            var b = (int) (lerp(top & 0xFF, bottom & 0xFF, t));
+            var r = (int) lerp((top >> 16) & 0xFF, (bottom >> 16) & 0xFF, t);
+            var g = (int) lerp((top >> 8) & 0xFF, (bottom >> 8) & 0xFF, t);
+            var b = (int) lerp(top & 0xFF, bottom & 0xFF, t);
             graphics.fill(x1, y, x2, y + 1, 0xFF000000 | (r << 16) | (g << 8) | b);
         }
     }
