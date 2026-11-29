@@ -86,10 +86,10 @@ public final class DesktopWidget extends AbstractWidget {
             graphics.fill(x, y, x + ICON_SIZE, y + ICON_SIZE, hovered ? 0xFFFFFFFF : apps.get(i).colour);
 
             var label = apps.get(i).label();
-            var textWidth = graphics.font.width(label);
+            var textWidth = font.width(label);
             var textX = x + (ICON_SIZE - textWidth) / 2;
             var textY = y + ICON_SIZE + 3;
-            graphics.drawString(graphics.font, label, textX, textY, 0xFFFFFFFF);
+            graphics.drawString(font, label, textX, textY, 0xFFFFFFFF);
         }
 
         var barY = getY() + getHeight() - NAVBAR_HEIGHT;
@@ -102,7 +102,7 @@ public final class DesktopWidget extends AbstractWidget {
             var kx = getX() + keyGap + i * (NAVBAR_KEY_SIZE + keyGap);
             graphics.fill(kx, keyY, kx + NAVBAR_KEY_SIZE, keyY + NAVBAR_KEY_SIZE, 0xFF2A2A44);
             var glyph = keyLabels.get(i);
-            graphics.drawCenteredString(graphics.font, glyph, kx + NAVBAR_KEY_SIZE / 2, keyY + (NAVBAR_KEY_SIZE - graphics.font.lineHeight) / 2, 0xFFFFFFFF);
+            graphics.drawCenteredString(font, glyph, kx + NAVBAR_KEY_SIZE / 2, keyY + (NAVBAR_KEY_SIZE - font.lineHeight) / 2, 0xFFFFFFFF);
         }
 
         var dotY = getY() + getHeight() - NAVBAR_HEIGHT - 16;
