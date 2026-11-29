@@ -4,6 +4,7 @@
 
 package dan200.computercraft.client.gui.widgets;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -63,6 +64,7 @@ public final class DesktopWidget extends AbstractWidget {
 
     @Override
     public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+        var font = Minecraft.getInstance().font;
         var top = 0xFF1A1A2E;
         var bottom = 0xFF2D2D44;
         drawVerticalGradient(graphics, getX(), getY(), getX() + getWidth(), getY() + getHeight(), top, bottom);
