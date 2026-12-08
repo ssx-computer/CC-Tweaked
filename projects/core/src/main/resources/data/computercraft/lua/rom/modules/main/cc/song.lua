@@ -562,11 +562,14 @@ local function readTag(source, i)
     return nextIndex
 end
 
---- Render a SONG document to the current terminal, recording any interactive
---- elements it draws.
+--- Render a SONG document to the current terminal.
+--
+-- This records the region occupied by every interactive element it draws, so the
+-- caller can dispatch mouse clicks to the right callback. It does not handle events
+-- itself; use "song.run" to render and drive a full interactive interface.
 --
 -- @tparam string source The SONG document to render.
--- @treturn table The list of interactive elements drawn (for manual dispatch).
+-- @treturn table The interactive elements that were drawn.
 local function render(source)
     elements = {}
     local i, n = 1, #source
@@ -639,13 +642,10 @@ end
 --
 -- The loop returns when a callback returns the string `"quit"`. On any other return
 -- (including nil) the document is re-rendered, so a callback can refresh the view
--- (for example by fetching fresh data) and have it appear automatically.
+-- by fetching fresh data and have it appear automatically.
 --
--- @tparam string|function text The SONG document to render. If this is a function it
---     is called to produce the document on every redraw, so the view can be refreshed
---     between callbacks.
--- @tparam table tCallbacks The callback table: every `onclick` attribute must name a
---     function present here.
+-- @tparam string text The SONG document to render, or a function producing it.
+-- @tparam table tCallbacks The callbacks named by each `onclick` attribute.
 -- @usage A small interactive counter.
 --
 --     local song = require("cc.song")

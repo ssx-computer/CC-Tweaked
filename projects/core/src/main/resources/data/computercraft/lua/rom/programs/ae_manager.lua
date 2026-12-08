@@ -20,8 +20,6 @@ local view = "items"
 
 -- Cached network data, refreshed on demand.
 local items = {}
-local cells = {}
-local craftable = {}
 local keys = {}
 local power = { stored = 0, max = 0, avgUsage = 0, powered = false }
 
@@ -38,8 +36,6 @@ local lastError = nil
 local function refreshData()
     local ok, err = pcall(function()
         items = me.getItems()
-        cells = me.getCells()
-        craftable = me.getCraftable()
         keys = me.listAuth()
         power = me.getPower()
     end)
@@ -191,7 +187,7 @@ local function buildItemsView()
             table.insert(b, ("%2d. "):format(i))
             table.insert(b, ("<colour>#55ffff</colour><link onclick=\"sel_%d\">%s</link><colour>"):format(i, item.display or item.name))
             table.insert(b, ("  x%s\n"):format(compact(item.count)))
-            table.insert(b, ("<button onclick=\"extract_one\">取</button>\n"))
+            table.insert(b, "<button onclick=\"extract_one\">取</button>\n")
         end
     end
 
@@ -277,14 +273,20 @@ local function buildOpsView()
     return table.concat(b)
 end
 
---- Build the SONG document for the current view.
+--- Build the SONG document for the current view, appending the status bar.
 local function buildDocument()
+    local doc
     if view == "keys" then
-        return buildKeysView()
+        doc = buildKeysView()
     elseif view == "ops" then
-        return buildOpsView()
+        doc = buildOpsView()
+    else
+        doc = buildItemsView()
     end
-    return buildItemsView()
+    if status ~= "" then
+        doc = doc .. "<bg>#111111</bg><colour>#ffff55</colour> " .. status .. " <colour><bg>"
+    end
+    return doc
 end
 
 -- Build the callback table. The "sel_<n>" links map onto a single callback so they
