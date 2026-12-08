@@ -637,15 +637,14 @@ local function getInput(name)
     return inputValues[name] or ""
 end
 
---- Render a SONG document and then enter a loop that handles mouse clicks on
---- buttons, links and input boxes.
+--- Render a SONG document and then handle mouse clicks on its interactive elements.
 --
 -- The loop returns when a callback returns the string `"quit"`. On any other return
 -- (including nil) the document is re-rendered, so a callback can refresh the view
 -- by fetching fresh data and have it appear automatically.
 --
--- @tparam string text The SONG document to render, or a function producing it.
--- @tparam table tCallbacks The callbacks named by each `onclick` attribute.
+-- @tparam string text The SONG document to render.
+-- @tparam table tCallbacks The callbacks named by each onclick attribute.
 -- @usage A small interactive counter.
 --
 --     local song = require("cc.song")
